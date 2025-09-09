@@ -1,0 +1,41 @@
+import { useState } from "react"
+
+function App() {
+  const [color, setColor] = useState("orange")
+
+  // Better approach: Define colors as data
+  const colors = [
+    { name: "Red", value: "red", textColor: "white" },
+    { name: "Green", value: "green", textColor: "white" },
+    { name: "Yellow", value: "yellow", textColor: "black" },
+    { name: "Pink", value: "pink", textColor: "black" },
+    { name: "Grey", value: "grey", textColor: "white" },
+    { name: "Blue", value: "blue", textColor: "white" },
+    { name: "Purple", value: "purple", textColor: "white" },
+    { name: "Orange", value: "orange", textColor: "white" }
+  ]
+
+  return (
+    <div className="w-full h-screen" style={{ backgroundColor: color }}>
+      <div className="fixed flex flex-wrap justify-center bottom-12 inset-x-0 px-2">
+        <div className="flex flex-wrap justify-center gap-3 shadow-lg bg-white bg-opacity-20 backdrop-blur-sm px-3 py-2 rounded-3xl">
+          {colors.map((colorObj) => (
+            <button
+              key={colorObj.name}
+              onClick={() => setColor(colorObj.value)}
+              className={`outline-none px-4 py-1 rounded-full shadow-lg transition-transform hover:scale-105 active:scale-95`}
+              style={{
+                backgroundColor: colorObj.value,
+                color: colorObj.textColor
+              }}
+            >
+              {colorObj.name}
+            </button>
+          ))}
+        </div>
+      </div>
+    </div>
+  )
+}
+
+export default App
